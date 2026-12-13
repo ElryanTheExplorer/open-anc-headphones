@@ -3,13 +3,15 @@
 <!-- Fill the Project section at Phase 0, and replace every <...> placeholder below with the literal value (board folder, doc file names) once the repo and its boards exist. Keep this file short; details live in CHECKLIST.md and LEARNINGS.md. -->
 
 ## Project
-- Name / boards: <...>
-- Decision prefix: `XX-` (series-wide: `<..>-`)
-- Owner who approves decisions: <...>
-- CUI: <none | yes: what may not leave the repo, and which Claude endpoint is allowed>
-- Tool versions: KiCad <..>, KiCad MCP server commit <..>, IDE <..>, target machines <tool + exact version>
-- Run board tools as: `python tools/<tool>.py --board hardware/<board folder>` (PCB scripts: KiCad's Python, PCB editor closed)
-- New board: `python tools/new_board.py <folder> --name "<Board>" --prefix XX`. Template updates since this repo was made: `python tools/template_diff.py`.
+- Name / boards: Open ANC Headphones / anc-dsp-board
+- Decision prefix: `ANC-` 
+- Owner who approves decisions: Landon Dahle (@ElryanTheExplorer)
+- CUI: none
+- Tool versions: KiCad (TBD), IDE (TBD)
+- Donor hardware: Sony WH-1000XM4 (teardown for chassis, drivers, mic array)
+- Target MCU: RP2040 (or similar with ADC, USB, I2S)
+- Target DAC: PCM3060 or equivalent 24-bit I2S DAC
+- Host: Pensieve (Debian, PipeWire 0.3.65) — USB wired connection for desk use
 
 ## Where things are
 - Phase checklist: `CHECKLIST.md`. Lessons behind it: `LEARNINGS.md`.

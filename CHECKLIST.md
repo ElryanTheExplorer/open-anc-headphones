@@ -1,4 +1,4 @@
-# Project Checklist: <PROJECT NAME>
+# Project Checklist: Open ANC Headphones
 
 Copy this file into the new repo and tick items as you go. Each phase ends with a **gate**: the conditions to move on. Items marked 🤖 are good to hand to an agent; ⚑ items need a person's decision or hands.
 
@@ -6,14 +6,14 @@ Copy this file into the new repo and tick items as you go. Each phase ends with 
 
 | Field | Value |
 |---|---|
-| Project / board(s) | |
-| Owner (decides) | |
-| Reviewers | |
-| Decision prefix | `XX-` (one per board; series-wide decisions get their own prefix) |
-| Operating ambient | e.g. −40 to 85 °C (gives the temperature rule a number) |
-| Fab / assembly | e.g. JLCPCB 4-layer, in-house LumenPnP + reflow oven |
-| Solder / reflow cycles | e.g. SAC305, 2 cycles (module + carrier) |
-| Target dates | scope freeze / order / bring-up |
+| Project / board(s) | Open ANC Headphones / anc-dsp-board |
+| Owner (decides) | Landon Dahle |
+| Reviewers | TBD |
+| Decision prefix | `ANC-` |
+| Operating ambient | 15 to 35 °C (indoor desk use) |
+| Fab / assembly | TBD (likely JLCPCB) |
+| Solder / reflow cycles | TBD |
+| Target dates | XM4 teardown: Dec 2026 / scope freeze: Jan 2027 |
 
 ---
 

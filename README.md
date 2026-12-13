@@ -1,10 +1,48 @@
-# AI Hardware Design Template
+# Open ANC Headphones
 
-A phase-gated process for designing **electronics hardware and PCBs with an AI coding agent** (Claude Code) and **KiCad**: a gated checklist from intake to rev close-out, the lessons behind every rule, agent working rules (`CLAUDE.md`), document templates (scope and numbered decisions, plaintext schematic, layout guide, bring-up plan, lab notebook, lessons), a KiCad board skeleton, fab profiles, and the [kicad-design-automation](https://github.com/NielsonZoltan/kicad-design-automation) tools as a submodule. Distilled from real boards (motor-control and STM32 / TMS570 / C2000 MCU designs, 4- and 6-layer, BGA) designed this way in 2026.
+Open-source active noise cancelling headphones with software-defined DSP, built from a Sony WH-1000XM4 chassis with custom electronics.
 
-Use it to start a new board, or read `CHECKLIST.md` and `LEARNINGS.md` for what goes wrong when an agent helps design hardware and how each failure became a check.
+## Vision
 
-Many lessons and tool notes come from a product series that isn't public yet. Its names appear as codenames (`Series-M`, `Series-Infra`, `Board-M-<MCU>`), and a few product-specific passages read `[redacted R-nn: reason]`; the originals are kept privately (`tools/redact.py`) and come back if the series is released.
+Coordinated multi-layer noise cancellation that's smarter than consumer ANC — it knows what your speakers are playing and doesn't cancel your own music.
+
+**The stack:**
+- **IEMs** (Truthear Pures) — isolated detail channel, passive seal
+- **Over-ear** (XM4 chassis, custom DSP board) — selective ANC: cancels environmental noise, passes speaker audio
+- **Speakers** (Yamaha HS3) — room fill, bass, shared audio
+
+**The pipeline:**
+1. Room mics + headphone external mics pick up environment
+2. Pensieve knows the speaker signal (it's generating it)
+3. AEC subtracts predicted speaker contribution from mic pickup → pure noise
+4. Invert the noise, mix with music, stream to headphone drivers
+5. USB wired for desk use (skip Bluetooth latency)
+
+## Hardware
+
+- **Chassis:** Sony WH-1000XM4 (gutted — keep shell, drivers, mic array)
+- **DSP:** RP2040 or similar MCU with ADC for mic inputs
+- **DAC:** TI PCM3060 (24-bit, same as Ploopy headphones) or equivalent
+- **Audio interface:** Behringer UMC202 (Midas preamps, headphone out for IEMs)
+- **Speakers:** Yamaha HS3 monitors
+
+## Software
+
+- PipeWire audio routing on Pensieve (Debian, PW 0.3.65)
+- Custom AEC (Acoustic Echo Cancellation) using measured room impulse response
+- MFxLMS adaptive filter for real-time noise estimation
+- Future: MCP server for full programmatic audio control
+
+## Prior art
+
+- [Ploopy Headphones](https://ploopy.co/headphones) — open-source RP2040 + PCM3060 headphones (no ANC)
+- [PineBuds Pro](https://pine64.org/devices/pinebuds_pro/) — open-firmware ANC earbuds (binary blobs)
+- [MIT Aurras](https://fpga.mit.edu/videos/2023/team31/report.pdf) — FPGA room-scale ANC student project
+- [AV-RIR (CVPR 2024)](https://arxiv.org/html/2312.00834v2) — video-based room impulse response estimation
+
+## Project structure
+
+Based on the [ai-hardware-design-template](https://github.com/NielsonZoltan/ai-hardware-design-template) by NielsonZoltan.
 
 ## How we hold the bar
 

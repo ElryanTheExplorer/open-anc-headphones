@@ -1,0 +1,33 @@
+Room Impulse Response Measurement — 2026-12-12
+Pensieve desk, Yamaha HS3 monitors via Burr-Brown PCM2902 USB codec
+Mic: Shure SM48 at listening position, raw (no pop filter/deadcat)
+Sweep: 20Hz-20kHz log sine, 5 seconds
+
+Results:
+  RT60: 231ms (dry room, good for nearfield)
+  Frequency response (octave bands):
+      63Hz:  -5.5dB  (expected — HS3 spec is 65Hz -10dB)
+     125Hz:  +6.4dB
+     250Hz:  +7.0dB
+     500Hz:  +7.8dB
+    1000Hz:  +8.7dB
+    2000Hz:  +6.5dB
+    4000Hz:  +8.5dB
+    8000Hz:  +6.7dB
+   16000Hz:  -9.3dB
+  
+  Early reflections: strong cluster 0-1ms (desk surface + nearby objects)
+  Strongest reflection: 0.2ms at -6.6dB (desk bounce, ~3.5cm path)
+
+Notes:
+  - Stuff on desk contributing to early reflections
+  - Room is naturally quite dead (short RT60)
+  - Response is remarkably flat 125Hz-8kHz (~2dB variation)
+  - Bass rolloff matches HS3 driver limits, not room issues
+  - 16kHz rolloff partly mic/speaker, partly room absorption
+
+Files:
+  room_ir.wav        — computed impulse response (1010ms, 44.1kHz mono)
+  recording2.wav     — raw SM48 recording during sweep
+  sweep_stereo.wav   — the sine sweep played through speakers
+  compute_ir.py      — deconvolution + analysis script
